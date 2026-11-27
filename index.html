@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayScope — NYC Airbnb Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>✦</span></div>
+        <div><strong>StayScope</strong><small>PROPERTY INTELLIGENCE</small></div>
+      </div>
+      <div class="side-label">WORKSPACE</div>
+      <div class="nav-item active"><span class="nav-icon">⌘</span> Predictor <span class="nav-dot"></span></div>
+      <div class="nav-item muted"><span class="nav-icon">▤</span> Listing insights <span class="soon">SOON</span></div>
+      <div class="nav-item muted"><span class="nav-icon">◷</span> Prediction history <span class="soon">SOON</span></div>
+      <div class="sidebar-bottom">
+        <div class="api-status"><span class="status-light" id="statusLight"></span><div><b id="statusText">Checking API…</b><small>FastAPI connection</small></div></div>
+        <div class="sidebar-note">Built for smarter<br><strong>NYC listing insights.</strong></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <b>Room type prediction</b></div>
+        <div class="top-right"><span class="live-badge"><i></i> MODEL READY</span><div class="avatar">SS</div></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="spark">✦</span> MACHINE LEARNING STUDIO</div>
+          <h1>Understand your<br><span>listing at a glance.</span></h1>
+          <p>Enter property details to estimate its Airbnb room category, powered by your trained machine learning model.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="hero-globe">NYC<span>•</span></div>
+          <div class="floating-tag tag-top">AI INSIGHT <span>↗</span></div>
+          <div class="floating-tag tag-bottom"><span class="mini-pulse"></span> 5 BOROUGHS</div>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">LISTING PARAMETERS</div><h2>Property details</h2></div>
+            <span class="step-badge">01 / INPUT</span>
+          </div>
+          <form id="predictionForm">
+            <div class="form-section">
+              <h3><span class="section-icon">⌖</span> Location</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="borough">Borough <span class="required">*</span></label>
+                  <select id="borough" name="neighbourhood_group" required>
+                    <option value="" disabled selected>Select borough</option>
+                    <option>Manhattan</option><option>Brooklyn</option><option>Queens</option><option>Bronx</option><option>Staten Island</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="neighborhood">Neighborhood <span class="required">*</span></label>
+                  <input id="neighborhood" name="neighbourhood" placeholder="e.g. Midtown" required />
+                </div>
+                <div class="field">
+                  <label for="latitude">Latitude <span class="required">*</span></label>
+                  <input id="latitude" name="latitude" type="number" step="any" min="40.4" max="41.0" placeholder="40.75362" required />
+                </div>
+                <div class="field">
+                  <label for="longitude">Longitude <span class="required">*</span></label>
+                  <input id="longitude" name="longitude" type="number" step="any" min="-74.3" max="-73.6" placeholder="-73.98377" required />
+                </div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h3><span class="section-icon">＄</span> Pricing & stay</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="price">Price per night <span class="required">*</span></label>
+                  <div class="input-prefix"><span>$</span><input id="price" name="price" type="number" min="0" step="0.01" placeholder="225" required /></div>
+                </div>
+                <div class="field">
+                  <label for="minimumNights">Minimum nights <span class="required">*</span></label>
+                  <input id="minimumNights" name="minimum_nights" type="number" min="1" placeholder="1" required />
+                </div>
+                <div class="field">
+                  <label for="availability">Availability <span class="required">*</span></label>
+                  <div class="input-suffix"><input id="availability" name="availability_365" type="number" min="0" max="365" placeholder="355" required /><span>/ 365 days</span></div>
+                </div>
+                <div class="field">
+                  <label for="hostListings">Host's active listings <span class="required">*</span></label>
+                  <input id="hostListings" name="calculated_host_listings_count" type="number" min="1" placeholder="2" required />
+                </div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h3><span class="section-icon">✧</span> Guest feedback</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="reviews">Total reviews <span class="required">*</span></label>
+                  <input id="reviews" name="number_of_reviews" type="number" min="0" placeholder="45" required />
+                </div>
+                <div class="field">
+                  <label for="reviewsMonthly">Reviews per month</label>
+                  <input id="reviewsMonthly" name="reviews_per_month" type="number" min="0" step="0.01" placeholder="0.38" />
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" type="button" id="sampleBtn"><span>✦</span> Fill sample</button>
+              <button class="btn-secondary reset-btn" type="reset" id="resetBtn">Reset</button>
+              <button class="btn-primary" type="submit" id="predictBtn"><span class="btn-label">Predict room type</span><span class="btn-arrow">↗</span></button>
+            </div>
+            <p class="form-footnote"><span>⌑</span> Your inputs are only used to generate this prediction.</p>
+          </form>
+        </section>
+
+        <section class="panel result-panel" id="resultPanel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">MODEL OUTPUT</div><h2>Prediction insight</h2></div>
+            <span class="step-badge">02 / RESULT</span>
+          </div>
+          <div class="result-empty" id="emptyState">
+            <div class="empty-art">
+              <div class="empty-ring ring1"></div><div class="empty-ring ring2"></div>
+              <div class="empty-icon">✦</div>
+              <div class="empty-spark spark1">✧</div><div class="empty-spark spark2">✦</div>
+            </div>
+            <h3>Your insight is waiting</h3>
+            <p>Complete the listing details and run a prediction to reveal the model's estimate.</p>
+            <div class="empty-steps"><span>① Enter listing details</span><span>② Run prediction</span><span>③ Explore probabilities</span></div>
+          </div>
+          <div class="result-content hidden" id="resultContent">
+            <div class="prediction-label"><span class="success-icon">✓</span> PREDICTION COMPLETE</div>
+            <div class="predicted-type" id="predictedType">—</div>
+            <p class="prediction-description" id="predictionDescription">Predicted room category based on the listing information.</p>
+            <div class="confidence-card">
+              <div class="confidence-top"><span>Top class confidence</span><strong id="confidenceValue">0%</strong></div>
+              <div class="confidence-track"><div id="confidenceBar" class="confidence-fill"></div></div>
+              <small>Model probability for the predicted category</small>
+            </div>
+            <div class="probability-section">
+              <div class="probability-heading"><h3>Class probabilities</h3><span>MODEL DISTRIBUTION</span></div>
+              <div id="probabilityList" class="probability-list"></div>
+            </div>
+            <div class="result-footer"><span class="result-check">✓</span><span>Prediction generated successfully</span><button type="button" id="againBtn">Try another ↗</button></div>
+          </div>
+          <div class="error-message hidden" id="errorMessage"><div class="error-symbol">!</div><h3>Unable to predict</h3><p id="errorText">Something went wrong.</p><button class="btn-secondary" type="button" id="retryBtn">Try again</button></div>
+        </section>
+      </div>
+      <footer><span>STAYSCOPE <b>•</b> NYC ROOM TYPE CLASSIFIER</span><span>POWERED BY YOUR ML PIPELINE <span class="footer-star">✦</span></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
