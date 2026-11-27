@@ -1,5 +1,5 @@
 // Change this if your FastAPI server is running on a different host or port.
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://nyc-room-type-prediction-pwx5.onrender.com";
 
 const form = document.getElementById("predictionForm");
 const predictBtn = document.getElementById("predictBtn");
